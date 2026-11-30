@@ -258,8 +258,8 @@ INTRO_SHOTS = shots([
     ("ms_11_profil_v2.jpg", "Mini-Shop Manager : profil du gérant"),
     ("ms_12_catalogue_v2.jpg", "Mini-Shop Manager : catalogue en cartes"),
 ], "ms") + lc([
-    ("lc_03_catalogue.jpg", "LocaCar : catalogue des véhicules"),
-    ("lc_05_detail.jpg", "LocaCar : fiche véhicule"),
+    ("lc_maquette_catalogue.jpg", "LocaCar : maquette du catalogue"),
+    ("lc_maquette_detail.jpg", "LocaCar : maquette de la fiche véhicule"),
 ])
 
 AC1_SHOTS = shots([
@@ -271,6 +271,8 @@ AC1_SHOTS = shots([
     ("ms_14_panier.jpg", "v2 – Panier : lignes avec + / − et total"),
 ])
 AC1_LC = lc([
+    ("lc_maquette_catalogue.jpg", "LocaCar – maquette du catalogue (cartes + chips)"),
+    ("lc_maquette_detail.jpg", "LocaCar – maquette de la fiche et des dates"),
     ("lc_01_login.jpg", "LocaCar – Connexion en ConstraintLayout"),
     ("lc_04_filtre_suv.jpg", "LocaCar – Filtres par catégorie (chips)"),
     ("lc_06_detail_dates.jpg", "LocaCar – Caractéristiques et choix des dates"),
@@ -352,8 +354,8 @@ a{color:var(--ms)}
 .id dt{opacity:.8}.id dd{margin:0;font-weight:600}
 .id a{color:#fff}
 .phones{display:flex;gap:14px;justify-content:center;align-items:flex-end}
-.phones img{width:clamp(96px,12vw,150px);border-radius:18px;border:5px solid #11152a;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.phones img:nth-child(2),.phones img:nth-child(3){transform:translateY(-22px)}
+.phones img{width:clamp(120px,15vw,190px);aspect-ratio:290/628;object-fit:cover;object-position:top;border-radius:18px;border:5px solid #11152a;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phones figure{margin:0;text-align:center}.phones figcaption{font-size:14px;font-weight:600;margin-top:10px}.phones figure:nth-child(2){transform:translateY(-22px)}
 /* nav */
 nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
  border-bottom:1px solid var(--line)}
@@ -416,9 +418,10 @@ footer{font-size:14px;color:var(--mute);text-align:center}
 
 
 def page():
-    hero_imgs = [f for f in ["ms_01_login.jpg", "ms_12_catalogue_v2.jpg", "lc_03_catalogue.jpg", "lc_06_detail_dates.jpg"]
-                 if os.path.exists(os.path.join(IMG, f))]
-    phones = "".join(f'<img src="img/{f}" alt="Capture d\'écran">' for f in hero_imgs)
+    lc_hero = "lc_03_catalogue.jpg" if os.path.exists(os.path.join(IMG, "lc_03_catalogue.jpg")) else "lc_maquette_catalogue.jpg"
+    lc_cap = "LocaCar" if lc_hero == "lc_03_catalogue.jpg" else "LocaCar (maquette)"
+    phones = ('<figure><img src="img/ms_12_catalogue_v2.jpg" alt="Mini-Shop Manager"><figcaption>Mini-Shop Manager</figcaption></figure>'
+              f'<figure><img src="img/{lc_hero}" alt="LocaCar"><figcaption>{lc_cap}</figcaption></figure>')
 
     p = []
     p.append(f"""<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
@@ -673,8 +676,10 @@ connaissent le prix exact pour leurs dates et réservent sans m'appeler. Ils doi
 <li>Changement d'avis : appui long sur une réservation puis confirmation d'annulation (suppression SQLite).</li>
 <li>Question : menu « Appeler l'agence » qui ouvre le composeur (Intent implicite <code>ACTION_DIAL</code>).</li>
 </ul>
-<h3>Le parcours sur l'émulateur</h3>
-{UC_SHOTS}
+<h3>Maquettes des écrans</h3>
+<p>Maquettes réalisées à partir des layouts XML et des données réelles de <code>voitures.json</code> (mêmes couleurs, textes et dimensions).</p>
+{lc([("lc_maquette_catalogue.jpg","Maquette – catalogue"),("lc_maquette_detail.jpg","Maquette – fiche véhicule et réservation")])}
+{('<h3>Le parcours sur l\'émulateur</h3>' + UC_SHOTS) if UC_SHOTS else ''}
 <h3>Réalisation technique</h3>
 {code("json","Données : assets/voitures.json (extrait)",T_LC_JSON)}
 {code("kotlin","Navigation, calcul du prix, confirmation et sauvegarde d'état (DetailActivity)",T_LC_DETAIL)}
