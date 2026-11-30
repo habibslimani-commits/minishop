@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="56dp"
+    android:viewportWidth="96" android:viewportHeight="56">
+    <!-- carrosserie -->
+    <path android:fillColor="#FF000000"
+        android:pathData="M8,34 C8,29 11,27 16,26 L28,24 L38,13 C40,11 43,10 46,10 L62,10 C66,10 69,12 71,15 L78,24 L84,25 C88,26 90,29 90,33 L90,40 C90,42 89,43 87,43 L9,43 C8,43 8,42 8,41 Z"/>
+    <!-- vitres -->
+    <path android:fillColor="#CCFFFFFF"
+        android:pathData="M32,24 L41,15 C42,14 44,13.5 46,13.5 L53,13.5 L53,24 Z"/>
+    <path android:fillColor="#CCFFFFFF"
+        android:pathData="M57,13.5 L62,13.5 C64.5,13.5 66.5,14.5 68,16.5 L73,24 L57,24 Z"/>
+    <!-- roues -->
+    <path android:fillColor="#FF263238"
+        android:pathData="M26,43 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    <path android:fillColor="#FFB0BEC5"
+        android:pathData="M26,43 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+    <path android:fillColor="#FF263238"
+        android:pathData="M72,43 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    <path android:fillColor="#FFB0BEC5"
+        android:pathData="M72,43 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
+    <!-- phares -->
+    <path android:fillColor="#FFFFE082" android:pathData="M84,28 L89,29 L89,32 L84,31 Z"/>
+</vector>

@@ -1,0 +1,16 @@
+[
+  {"id": 1, "marque": "Peugeot", "modele": "208", "categorie": "Citadine", "prixJour": 90, "places": 5, "boite": "Manuelle", "carburant": "Essence", "couleur": "#E53935", "disponible": true,
+   "description": "Citadine économique, idéale pour la ville et les petits trajets. Climatisation, Bluetooth et radar de recul."},
+  {"id": 2, "marque": "Kia", "modele": "Picanto", "categorie": "Citadine", "prixJour": 75, "places": 4, "boite": "Manuelle", "carburant": "Essence", "couleur": "#FB8C00", "disponible": true,
+   "description": "Petite et agile, très facile à garer. Consommation réduite pour les déplacements quotidiens."},
+  {"id": 3, "marque": "Volkswagen", "modele": "Golf 8", "categorie": "Berline", "prixJour": 140, "places": 5, "boite": "Automatique", "carburant": "Diesel", "couleur": "#1E88E5", "disponible": true,
+   "description": "Compacte confortable et polyvalente, boîte automatique, régulateur de vitesse et écran tactile."},
+  {"id": 4, "marque": "Hyundai", "modele": "Tucson", "categorie": "SUV", "prixJour": 190, "places": 5, "boite": "Automatique", "carburant": "Hybride", "couleur": "#43A047", "disponible": true,
+   "description": "SUV familial hybride, grand coffre et conduite surélevée, parfait pour les longs trajets."},
+  {"id": 5, "marque": "Dacia", "modele": "Duster", "categorie": "SUV", "prixJour": 120, "places": 5, "boite": "Manuelle", "carburant": "Diesel", "couleur": "#6D4C41", "disponible": false,
+   "description": "SUV robuste et économique, adapté aux routes du sud et aux pistes."},
+  {"id": 6, "marque": "Mercedes", "modele": "Classe C", "categorie": "Premium", "prixJour": 320, "places": 5, "boite": "Automatique", "carburant": "Diesel", "couleur": "#37474F", "disponible": true,
+   "description": "Berline premium pour les déplacements professionnels : sièges cuir, GPS intégré et finition haut de gamme."},
+  {"id": 7, "marque": "Renault", "modele": "Trafic", "categorie": "Utilitaire", "prixJour": 210, "places": 9, "boite": "Manuelle", "carburant": "Diesel", "couleur": "#8E24AA", "disponible": true,
+   "description": "Minibus 9 places pour les groupes, les familles nombreuses et les transferts aéroport."}
+]

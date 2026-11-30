@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">LocaCar</string>
+    <string name="slogan">Location de voitures en quelques clics</string>
+    <string name="login_title">Connexion</string>
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="hint_password">Mot de passe</string>
+    <string name="remember_me">Se souvenir de moi</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="filter_label">Catégorie</string>
+    <string name="my_bookings">Mes réservations</string>
+    <string name="call_agency">Appeler l\'agence</string>
+    <string name="logout">Déconnexion</string>
+    <string name="start_date">Prise en charge</string>
+    <string name="end_date">Restitution</string>
+    <string name="book">Réserver ce véhicule</string>
+    <string name="unavailable">Indisponible</string>
+    <string name="available">Disponible</string>
+    <string name="no_booking">Aucune réservation pour le moment.\nChoisissez un véhicule dans le catalogue.</string>
+    <string name="cars_count">%1$d véhicule(s)</string>
+</resources>
