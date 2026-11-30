@@ -1,9 +1,13 @@
 # Mini-Shop Manager — SAÉ Conception et Déploiement d'une Solution Mobile
 
 Application mobile de gestion de catalogue et de promotions pour un petit commerce.
-**Étudiant :** Rayen SAIDANI — GTIC L3, Groupe 1 — Module Développement mobile (Mme Asma AYARI)
+**Étudiant :** Habib SLIMANI — GTIC L3, Groupe 1 — Module Développement mobile (Mme Asma AYARI)
 
 Deux versions : **Android natif (Kotlin + XML)** à la racine du dépôt, et **Flutter (Dart)** dans `flutter_app/`.
+
+Le dépôt contient aussi :
+- **`locacar/`** : LocaCar, application Android de location de voitures (mise en situation professionnelle de la SAÉ) ;
+- **`docs/portfolio/`** : le portfolio en page web (ouvrir `index.html`) et **`docs/Portfolio_SAE_Mobile_Habib_SLIMANI.pdf`** : la version PDF.
 
 ## Structure du dépôt
 
@@ -80,4 +84,4 @@ flutter run
 
 ## Portfolio
 
-Le portfolio complet de la SAÉ est disponible ici : [docs/Portfolio_SAE_MiniShopManager_Rayen_SAIDANI.pdf](docs/Portfolio_SAE_MiniShopManager_Rayen_SAIDANI.pdf)
+Le portfolio complet de la SAÉ est disponible ici : [docs/Portfolio_SAE_Mobile_Habib_SLIMANI.pdf](docs/Portfolio_SAE_Mobile_Habib_SLIMANI.pdf) — version web : `docs/portfolio/index.html`

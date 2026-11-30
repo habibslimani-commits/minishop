@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio SAÉ mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calme et précis, un dossier d'étudiant soigné, conclusions d'abord
+   IDEA   un carnet de bord de projet : chaque AC est une fiche avec ses preuves (code + écrans)
+   PICTURE les vrais écrans des deux applications, alignés comme des téléphones sur une table
+   COLOUR blanc, encre #14182b ; indigo #3949AB = Mini-Shop, sarcelle #00897B = LocaCar, accent #FF7043
+   TYPE   Outfit (titres) + Inter (texte) + JetBrains Mono (code) ; LAYOUT bandes pleine largeur, contenu 1120px */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1220);--soft:light-dark(#f3f5fb,#171b2e);--ink:light-dark(#14182b,#e8eaf3);
+ --mute:light-dark(#5a6078,#a3a9c2);--line:light-dark(#e2e5ef,#2a3048);
+ --ms:#3949AB;--ms2:light-dark(#e8eaf6,#1f2550);--lc:#00897B;--lc2:light-dark(#e0f2f1,#103430);--acc:#FF7043;
+ --codebg:light-dark(#f6f7fb,#12162a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);font-weight:700;margin-top:0}
+h3{font-size:21px;font-weight:600;margin-top:1.6em}
+p,li{max-width:72ch}
+a{color:var(--ms)}
+.wrap{max-width:1120px;margin:0 auto}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.soft{background:var(--soft)}
+/* hero */
+.hero{background:linear-gradient(135deg,#283593 0%,#3949AB 48%,#00897B 100%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .k{font-size:15px;opacity:.85;margin-bottom:12px}
+.hero p{font-size:17px;opacity:.95}
+.id{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:22px 0 0;padding:18px 20px;
+ background:rgba(255,255,255,.12);border-radius:14px;font-size:15px}
+.id dt{opacity:.8}.id dd{margin:0;font-weight:600}
+.id a{color:#fff}
+.phones{display:flex;gap:14px;justify-content:center;align-items:flex-end}
+.phones img{width:clamp(96px,12vw,150px);border-radius:18px;border:5px solid #11152a;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phones img:nth-child(2),.phones img:nth-child(3){transform:translateY(-22px)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);
+ border-bottom:1px solid var(--line)}
+nav.toc .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1220px;margin:0 auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 12px;border-radius:20px;background:var(--soft)}
+nav.toc a:hover{background:var(--ms2)}
+/* AC */
+.ac-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.ac-tag{flex:none;font:700 15px Outfit,sans-serif;background:var(--ms);color:#fff;border-radius:10px;padding:8px 12px}
+blockquote{margin:0 0 22px;padding:14px 18px;border-radius:12px;background:var(--ms2);font-style:italic;max-width:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:6px 0 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+/* galleries */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin:18px 0 8px}
+.shot{margin:0;text-align:center}
+.shot img{width:100%;max-width:190px;aspect-ratio:290/650;object-fit:cover;object-position:top;border-radius:16px;
+ border:4px solid #1b1f33;background:#1b1f33;display:block;margin:0 auto}
+.shot.lc img{border-color:#0b3b36}
+.shot figcaption{font-size:13px;color:var(--mute);margin-top:8px;line-height:1.35}
+.shot.ms figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ms);margin-right:6px}
+.shot.lc figcaption::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lc);margin-right:6px}
+.wide{margin:18px 0}.wide img{width:100%;border-radius:12px;border:1px solid var(--line)}
+.wide figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+/* code */
+.code{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--codebg)}
+.code figcaption{font-size:13px;font-weight:600;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--mute)}
+.code pre{margin:0;padding:14px;overflow-x:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,monospace}
+/* tables */
+.tbl{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.soft .card{background:var(--bg)}
+.bilan{border-left:4px solid var(--ms);padding:10px 16px;background:var(--soft);border-radius:0 10px 10px 0;margin-top:20px}
+.lcband h2,.lcband h3{color:var(--ink)}
+.lcband .ac-tag{background:var(--lc)}
+.lcband blockquote{background:var(--lc2)}
+.lcband .bilan{border-color:var(--lc)}
+/* self-eval meters */
+.meter{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 3.5em;gap:12px;align-items:center;margin:10px 0}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--ms),var(--lc));border-radius:8px}
+.meter b{font-variant-numeric:tabular-nums;text-align:right}
+footer{font-size:14px;color:var(--mute);text-align:center}
+@media(max-width:820px){.hero .wrap,.cols{grid-template-columns:minmax(0,1fr)}.phones img{width:26%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}
+ .meter{grid-template-columns:minmax(0,1fr) 3em}.meter .bar{grid-column:1/-1;grid-row:2}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{nav.toc{display:none}.band{padding:18px 28px}.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #competences,#mise-en-situation,#auto-evaluation{break-before:page}
+ .shot,.code,table,tr,.meter,.card{break-inside:avoid}h2,h3{break-after:avoid}
+ .gallery{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.shot img{max-width:120px}.shot figcaption{font-size:10px}body{font-size:13px}h2{font-size:24px}h3{font-size:16px}table{font-size:12px}
+ .code pre{white-space:pre-wrap;font-size:11px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="band hero"><div class="wrap">
+ <div>
+  <div class="k">Portfolio étudiant · SAÉ</div>
+  <h1>Conception et Déploiement d'une Solution Mobile</h1>
+  <p><b>Application support :</b> Mini-Shop Manager (Android natif Kotlin + version Flutter).<br>
+     <b>Mise en situation professionnelle :</b> LocaCar, application de location de voitures.</p>
+  <dl class="id">
+   <dt>Nom &amp; Prénom</dt><dd>Habib SLIMANI</dd>
+   <dt>Parcours / Groupe</dt><dd>GTIC L3 – Groupe 1</dd>
+   <dt>Enseignants référents</dt><dd>Mme Asma AYARI (Cours) &amp; Mme Asma AYARI (TP)</dd>
+   <dt>Dépôt GitHub</dt><dd><a href="https://github.com/habibslimani-commits/minishop">github.com/habibslimani-commits/minishop</a></dd>
+  </dl>
+ </div>
+ <div class="phones"><img src="img/ms_01_login.jpg" alt="Capture d'écran"><img src="img/ms_12_catalogue_v2.jpg" alt="Capture d'écran"></div>
+</div></header>
+<nav class="toc"><div class="scroll">
+ <a href="#presentation">1. Présentation</a><a href="#competences">2. Compétences &amp; traces</a>
+ <a href="#ac1">AC 1</a><a href="#ac2">AC 2</a><a href="#ac3">AC 3</a><a href="#ac4">AC 4</a>
+ <a href="#mise-en-situation">3. Mise en situation</a><a href="#auto-evaluation">4. Auto-évaluation</a>
+</div></nav>
+<section class="band" id="presentation"><div class="wrap">
+<h2>1. Présentation de la SAÉ et cadre du projet</h2>
+<p>La SAÉ « Conception et Déploiement d'une Solution Mobile » m'a demandé de concevoir, développer, tester et versionner
+une application mobile complète. J'ai mené <b>deux applications</b> : <b>Mini-Shop Manager</b>, le projet fil rouge
+construit TP après TP, puis <b>LocaCar</b>, une application de location de voitures que j'ai développée seul pour réinvestir
+les mêmes compétences sur un besoin client différent.</p>
+<div class="cols">
+ <div class="card"><h3 style="margin-top:0;color:var(--ms)">Mini-Shop Manager — application support</h3>
+  <p><b>Besoin :</b> un petit commerçant veut gérer son catalogue sur smartphone, ajouter des produits, prendre des commandes et
+  envoyer des promotions, même sans connexion internet fiable.</p>
+  <ul><li>Connexion « Se souvenir de moi », profil personnalisé, déconnexion</li>
+  <li>Catalogue (JSON + SQLite) en grille de cartes, ajout de produit, détail</li>
+  <li>Panier, commande, historique « Mes commandes »</li>
+  <li>Notification promo, site web et SMS (Intents implicites), démo du cycle de vie</li>
+  <li>Portage en Flutter (Dart)</li></ul></div>
+ <div class="card"><h3 style="margin-top:0;color:var(--lc)">LocaCar — use case personnel</h3>
+  <p><b>Besoin :</b> une agence de location veut que ses clients consultent la flotte, comparent les véhicules,
+  choisissent des dates et réservent depuis leur téléphone.</p>
+  <ul><li>Connexion avec validation de l'e-mail et mémorisation</li>
+  <li>Catalogue de 7 véhicules (JSON) avec filtres par catégorie mémorisés</li>
+  <li>Fiche véhicule, choix des dates (DatePicker), calcul automatique du prix</li>
+  <li>Réservations enregistrées dans SQLite, annulation par appui long</li>
+  <li>Appel de l'agence (Intent implicite), gestion de la rotation</li></ul></div>
+</div>
+<div class="gallery"><figure class="shot ms"><img src="img/ms_11_profil_v2.jpg" alt="Mini-Shop Manager : profil du gérant" loading="lazy"><figcaption>Mini-Shop Manager : profil du gérant</figcaption></figure><figure class="shot ms"><img src="img/ms_12_catalogue_v2.jpg" alt="Mini-Shop Manager : catalogue en cartes" loading="lazy"><figcaption>Mini-Shop Manager : catalogue en cartes</figcaption></figure></div>
+<h3>Démarche : un projet fil rouge en 14 séances</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Phase</th><th>Séances</th><th>Livrable principal</th></tr></thead><tbody><tr><td>Mise en place</td><td>TP1</td><td>Android Studio, SDK, émulateur, dépôt GitHub, premier commit</td></tr><tr><td>Composants &amp; navigation</td><td>TP2 – TP3</td><td>Écran Login → Profil « Bienvenue [username] », Intents</td></tr><tr><td>Interfaces &amp; listes</td><td>TP4 – TP5</td><td>Layouts XML, catalogue en liste dynamique avec adaptateur</td></tr><tr><td>Persistance</td><td>TP6 – TP7</td><td>Login persistant, catalogue JSON local + SQLite</td></tr><tr><td>Finalisation Android</td><td>TP8</td><td>Notification promo, panier et commandes</td></tr><tr><td>Version Flutter</td><td>TP9 – TP13</td><td>Login, profil, catalogue JSON, persistance en Dart</td></tr><tr><td>Clôture</td><td>TP14</td><td>Démonstration, portfolio, mise en situation LocaCar</td></tr></tbody></table></div>
+<h3>Environnement technique</h3>
+<p>Android Studio, Kotlin, layouts XML, AGP 9 / Gradle 9.6, émulateur Pixel 7a (API 34), Logcat, Git / GitHub,
+Flutter SDK et Dart.</p>
+</div></section><section class="band soft" id="competences"><div class="wrap">
+<h2>2. Compétences visées &amp; traces</h2>
+<p>Chaque apprentissage critique (AC) est prouvé par des traces réelles : extraits du code source, captures d'écran prises
+sur l'émulateur et commits GitHub. Les traces viennent surtout de Mini-Shop Manager ; LocaCar les complète.</p>
+<div class="legend"><span><i class="dot" style="background:var(--ms)"></i>Capture Mini-Shop Manager</span>
+<span><i class="dot" style="background:var(--lc)"></i>Capture LocaCar</span></div>
+<div class="tbl"><table class="stack"><thead><tr><th>AC</th><th>Compétence</th><th>Où le voir</th></tr></thead><tbody><tr><td>AC 1</td><td>Conception UI/UX mobile</td><td>12 layouts XML Mini-Shop, 6 layouts LocaCar</td></tr><tr><td>AC 2</td><td>Logique applicative Kotlin</td><td>8 Activities Mini-Shop, 4 Activities LocaCar, 5 adaptateurs</td></tr><tr><td>AC 3</td><td>Données &amp; persistance</td><td>SharedPreferences, 2 fichiers JSON, 2 bases SQLite</td></tr><tr><td>AC 4</td><td>Environnement, versionnement, déploiement</td><td>12 commits GitHub, version Flutter</td></tr></tbody></table></div>
+</div></section><section class="band" id="ac1"><div class="wrap">
+<div class="ac-head"><span class="ac-tag">AC 1</span><h2>Conception UI/UX mobile (Interfaces &amp; Ergonomie)</h2></div>
+<blockquote>« Concevoir et maquetter des interfaces utilisateur ergonomiques et réactives pour terminaux mobiles, en structurant
+les composants graphiques en XML (Layouts, Vues et Contraintes). »</blockquote>
+<h3>Ce que j'ai réalisé</h3>
+<ul>
+<li><b>Choix du gabarit selon l'écran :</b> LinearLayout vertical pour les formulaires (lecture de haut en bas),
+ConstraintLayout pour les écrans composés (connexion LocaCar, cartes du catalogue), FrameLayout pour superposer un badge à une image.</li>
+<li><b>Réutilisation :</b> <code>header.xml</code> inclus avec <code>&lt;include&gt;</code> dans chaque écran Mini-Shop ;
+layouts de ligne <code>item_product_card.xml</code>, <code>item_cart.xml</code>, <code>item_order.xml</code>, <code>item_car.xml</code>.</li>
+<li><b>Ressources séparées du code :</b> couleurs dans <code>colors.xml</code>, textes dans <code>strings.xml</code>, formes et dégradés
+dans <code>res/drawable</code>, illustrations vectorielles (produits, voitures) plutôt que des images bitmap.</li>
+<li><b>Évolution du design :</b> la v1 (listes simples) est devenue une v2 en cartes Material avec en-tête en dégradé,
+avatar et boutons à icônes.</li>
+</ul>
+<h3>Choix ergonomiques</h3>
+<ul>
+<li>Navigation hiérarchique claire avec flèche retour (<code>parentActivityName</code>).</li>
+<li><code>inputType</code> adapté à chaque champ (e-mail, mot de passe, nombre) pour afficher le bon clavier.</li>
+<li>Tailles en dp, textes en sp, zones tactiles d'au moins 48 dp, boutons pleine largeur.</li>
+<li>Retour immédiat : Toast, Snackbar « Voir le panier », badges « JSON / Nouveau » et « Disponible / Indisponible ».</li>
+<li>État vide prévu (« Aucune réservation pour le moment ») et véhicule indisponible grisé.</li>
+</ul>
+<figure class="code"><figcaption>Trace 1 — carte produit Mini-Shop (item_product_card.xml)</figcaption><pre><code class="xml">&lt;com.google.android.material.card.MaterialCardView
+    android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot;
+    android:layout_margin=&quot;6dp&quot;
+    app:cardCornerRadius=&quot;18dp&quot; app:cardElevation=&quot;3dp&quot;&gt;
+    &lt;LinearLayout android:orientation=&quot;vertical&quot; android:padding=&quot;12dp&quot; ...&gt;
+        &lt;FrameLayout android:layout_height=&quot;110dp&quot;
+            android:background=&quot;@drawable/bg_image_box&quot;&gt;
+            &lt;ImageView android:id=&quot;@+id/ivProduct&quot; android:layout_gravity=&quot;center&quot; ... /&gt;
+            &lt;TextView android:id=&quot;@+id/tvSource&quot;
+                android:layout_gravity=&quot;top|end&quot;
+                android:background=&quot;@drawable/bg_badge&quot; ... /&gt;
+        &lt;/FrameLayout&gt;
+        &lt;TextView android:id=&quot;@+id/tvName&quot; android:maxLines=&quot;1&quot;
+            android:ellipsize=&quot;end&quot; android:textSize=&quot;15sp&quot; ... /&gt;
+        ...
+    &lt;/LinearLayout&gt;
+&lt;/com.google.android.material.card.MaterialCardView&gt;</code></pre></figure>
+<figure class="code"><figcaption>Trace 2 — écran de connexion LocaCar en ConstraintLayout (activity_login.xml)</figcaption><pre><code class="xml">&lt;androidx.constraintlayout.widget.ConstraintLayout ...&gt;
+    &lt;View android:id=&quot;@+id/headerBg&quot;
+        android:layout_width=&quot;0dp&quot; android:layout_height=&quot;300dp&quot;
+        android:background=&quot;@drawable/bg_header&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+    &lt;LinearLayout android:id=&quot;@+id/cardForm&quot;
+        android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot;
+        android:layout_marginTop=&quot;240dp&quot;
+        android:background=&quot;@drawable/bg_card&quot; android:elevation=&quot;6dp&quot;
+        app:layout_constraintStart_toStartOf=&quot;parent&quot;
+        app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+        app:layout_constraintTop_toTopOf=&quot;parent&quot;&gt;
+        &lt;EditText android:id=&quot;@+id/etEmail&quot; android:inputType=&quot;textEmailAddress&quot; ... /&gt;
+        &lt;EditText android:id=&quot;@+id/etPassword&quot; android:inputType=&quot;textPassword&quot; ... /&gt;
+        &lt;CheckBox android:id=&quot;@+id/cbRemember&quot; android:text=&quot;@string/remember_me&quot; /&gt;
+        &lt;Button android:id=&quot;@+id/btnLogin&quot; android:layout_height=&quot;56dp&quot; ... /&gt;
+    &lt;/LinearLayout&gt;
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</code></pre></figure>
+<div class="gallery"><figure class="shot ms"><img src="img/ms_01_login.jpg" alt="v1 – Connexion (LinearLayout + header réutilisable)" loading="lazy"><figcaption>v1 – Connexion (LinearLayout + header réutilisable)</figcaption></figure><figure class="shot ms"><img src="img/ms_04_ajout_produit.jpg" alt="v1 – Formulaire d&#x27;ajout de produit" loading="lazy"><figcaption>v1 – Formulaire d&#x27;ajout de produit</figcaption></figure><figure class="shot ms"><img src="img/ms_11_profil_v2.jpg" alt="v2 – Profil : en-tête en dégradé, avatar, boutons Material" loading="lazy"><figcaption>v2 – Profil : en-tête en dégradé, avatar, boutons Material</figcaption></figure><figure class="shot ms"><img src="img/ms_12_catalogue_v2.jpg" alt="v2 – Catalogue en grille de MaterialCardView" loading="lazy"><figcaption>v2 – Catalogue en grille de MaterialCardView</figcaption></figure><figure class="shot ms"><img src="img/ms_13_detail_quantite.jpg" alt="v2 – Détail avec sélecteur de quantité" loading="lazy"><figcaption>v2 – Détail avec sélecteur de quantité</figcaption></figure><figure class="shot ms"><img src="img/ms_14_panier.jpg" alt="v2 – Panier : lignes avec + / − et total" loading="lazy"><figcaption>v2 – Panier : lignes avec + / − et total</figcaption></figure></div>
+<div class="bilan"><b>Bilan.</b> Je sais choisir le gabarit adapté, structurer une interface en XML avec des contraintes,
+réutiliser des composants et faire évoluer un design vers Material. Axe de progrès : thème sombre et tests sur tablette.</div>
+</div></section><section class="band soft" id="ac2"><div class="wrap">
+<div class="ac-head"><span class="ac-tag">AC 2</span><h2>Développement &amp; logique applicative (Programmation Android)</h2></div>
+<blockquote>« Développer la logique applicative et l'architecture d'une application mobile Android native en langage Kotlin,
+en gérant le cycle de vie des Activités et la navigation inter-écrans via des Intents et des Adaptateurs »</blockquote>
+<h3>Architecture de Mini-Shop Manager</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Activity</th><th>Rôle</th></tr></thead><tbody><tr><td>LoginActivity</td><td>Point d'entrée (LAUNCHER), connexion + « Se souvenir de moi »</td></tr><tr><td>ProfileActivity</td><td>Bienvenue, catalogue, commandes, promo, site web, SMS, déconnexion</td></tr><tr><td>CatalogActivity</td><td>RecyclerView en grille (GridLayoutManager), ajout au panier</td></tr><tr><td>ProductDetailActivity</td><td>Détail reçu par les extras de l'Intent, quantité</td></tr><tr><td>AddProductActivity</td><td>Formulaire validé puis insertion SQLite</td></tr><tr><td>CartActivity / OrdersActivity</td><td>Panier (singleton CartManager) et historique des commandes</td></tr><tr><td>LifeCycleActivity</td><td>Démonstration du cycle de vie dans Logcat (tag LIFECYCLE)</td></tr></tbody></table></div>
+<p>Chaque écran hérite d'<code>AppCompatActivity</code>, est lié à son layout par <code>setContentView()</code> et déclaré dans
+<code>AndroidManifest.xml</code>. Les données partagées sont isolées dans des classes dédiées : modèle <code>Produit</code>,
+<code>DBHelper</code>, <code>CartManager</code>, <code>NotificationHelper</code>.</p>
+<figure class="code"><figcaption>Trace 3 — Intents explicite (avec extra) et implicites</figcaption><pre><code class="kotlin">// LoginActivity : Intent explicite + extra
+val intent = Intent(this, ProfileActivity::class.java).apply {
+    putExtra(EXTRA_USERNAME, username)
+}
+startActivity(intent)
+finish()
+
+// ProfileActivity : lecture de l&#x27;extra avec valeur par défaut
+val username = intent.getStringExtra(LoginActivity.EXTRA_USERNAME) ?: &quot;Utilisateur&quot;
+findViewById&lt;TextView&gt;(R.id.tvWelcome).text = &quot;Bienvenue $username&quot;
+
+// Intents implicites : site web et SMS pré-rempli
+startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(&quot;https://www.google.com&quot;)))
+val sms = Intent(Intent.ACTION_VIEW, Uri.parse(&quot;sms:123456789&quot;))
+sms.putExtra(&quot;sms_body&quot;, &quot;Mini-Shop : $messagePromo&quot;)
+startActivity(sms)</code></pre></figure>
+<figure class="code"><figcaption>Trace 4 — Adaptateur RecyclerView et rafraîchissement dans onResume()</figcaption><pre><code class="kotlin">adapter = ProductAdapter(
+    emptyList(),
+    onClick = { p -&gt; ouvrirDetail(p) },
+    onAddToCart = { p -&gt;
+        CartManager.ajouter(p)
+        majBoutonPanier()
+        Toast.makeText(this, &quot;${p.nom} ajouté au panier&quot;, Toast.LENGTH_SHORT).show()
+    }
+)
+rv.layoutManager = GridLayoutManager(this, 2)
+rv.adapter = adapter
+
+// Rechargé à chaque retour sur l&#x27;écran (après un ajout ou une commande)
+override fun onResume() {
+    super.onResume()
+    val produits = dbHelper.lister() + chargerProduitsJson()
+    adapter.mettreAJour(produits)
+}</code></pre></figure>
+<figure class="code"><figcaption>Trace 5 — cycle de vie observé dans Logcat (LifeCycleActivity)</figcaption><pre><code class="kotlin">override fun onStart()   { super.onStart();   etat(&quot;onStart&quot;) }
+override fun onResume()  { super.onResume();  etat(&quot;onResume&quot;) }
+override fun onPause()   { super.onPause();   etat(&quot;onPause&quot;) }
+override fun onStop()    { super.onStop();    etat(&quot;onStop&quot;) }
+override fun onRestart() { super.onRestart(); etat(&quot;onRestart&quot;) }
+override fun onDestroy() { super.onDestroy(); Log.d(&quot;LIFECYCLE&quot;, &quot;onDestroy appelé&quot;) }</code></pre></figure>
+<p><b>Ce que j'ai observé :</b> au lancement <code>onCreate → onStart → onResume</code> ; bouton Home <code>onPause → onStop</code> ;
+retour <code>onRestart → onStart → onResume</code>. J'en ai déduit où recharger les données (<code>onResume</code>) et où
+sauvegarder l'état (<code>onPause</code>, <code>onSaveInstanceState</code>). Pour la notification promo, je gère aussi la
+permission <code>POST_NOTIFICATIONS</code> d'Android 13 avec <code>onRequestPermissionsResult</code>.</p>
+<div class="gallery"><figure class="shot ms"><img src="img/ms_02_profil.jpg" alt="Intent explicite : « Bienvenue [username] »" loading="lazy"><figcaption>Intent explicite : « Bienvenue [username] »</figcaption></figure><figure class="shot ms"><img src="img/ms_06_detail.jpg" alt="Clic sur un produit → détail (extras)" loading="lazy"><figcaption>Clic sur un produit → détail (extras)</figcaption></figure><figure class="shot ms"><img src="img/ms_07_permission_notif.jpg" alt="Permission POST_NOTIFICATIONS (Android 13+)" loading="lazy"><figcaption>Permission POST_NOTIFICATIONS (Android 13+)</figcaption></figure><figure class="shot ms"><img src="img/ms_08_promo_envoyee.jpg" alt="Promo envoyée (notification locale)" loading="lazy"><figcaption>Promo envoyée (notification locale)</figcaption></figure><figure class="shot ms"><img src="img/ms_09_cycle_de_vie.jpg" alt="Démo du cycle de vie (onCreate → onStart → onResume)" loading="lazy"><figcaption>Démo du cycle de vie (onCreate → onStart → onResume)</figcaption></figure><figure class="shot ms"><img src="img/ms_15_confirmation.jpg" alt="Confirmation de commande (AlertDialog)" loading="lazy"><figcaption>Confirmation de commande (AlertDialog)</figcaption></figure></div>
+<div class="bilan"><b>Bilan.</b> Je maîtrise les Activities, le cycle de vie, les Intents explicites et implicites, le passage de
+données et les adaptateurs (SimpleAdapter puis RecyclerView). Axe de progrès : séparer la logique de l'interface avec
+ViewModel (architecture MVVM).</div>
+</div></section><section class="band" id="ac3"><div class="wrap">
+<div class="ac-head"><span class="ac-tag">AC 3</span><h2>Gestion des données &amp; persistance (Stockage local &amp; Modélisation)</h2></div>
+<blockquote>« Concevoir et exploiter des mécanismes de persistance et de manipulation de données (SharedPreferences, fichiers JSON
+locaux et base de données SQLite), garantissant la cohérence et la conservation de l'état applicatif »</blockquote>
+<h3>Le bon stockage pour chaque donnée</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Mécanisme</th><th>Mini-Shop Manager</th><th>LocaCar</th><th>Pourquoi</th></tr></thead><tbody><tr><td>SharedPreferences</td><td>Nom d'utilisateur, case « Se souvenir de moi »</td><td>E-mail, case cochée, dernier filtre de catégorie</td><td>Petites données clé/valeur, fichier XML privé</td></tr><tr><td>Fichier JSON (assets)</td><td>produits.json : catalogue initial</td><td>voitures.json : flotte de 7 véhicules</td><td>Données structurées en lecture seule, livrées avec l'app</td></tr><tr><td>SQLite</td><td>minishop.db : tables produits et commandes</td><td>locacar.db : table reservations</td><td>Données créées par l'utilisateur, ajout / lecture / suppression durables</td></tr><tr><td>onSaveInstanceState</td><td>—</td><td>Filtre et dates choisies</td><td>Survivre à la rotation de l'écran</td></tr></tbody></table></div>
+<figure class="code"><figcaption>Trace 6 — pattern « Remember Me » (LoginActivity, Mini-Shop)</figcaption><pre><code class="kotlin">prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE)
+
+// Restauration au lancement
+etUsername.setText(prefs.getString(KEY_USERNAME, &quot;&quot;))
+cbRemember.isChecked = prefs.getBoolean(KEY_REMEMBER, false)
+
+// Sauvegarde ou effacement selon la case « Se souvenir de moi »
+val editor = prefs.edit()
+if (cbRemember.isChecked) {
+    editor.putString(KEY_USERNAME, username)
+    editor.putBoolean(KEY_REMEMBER, true)
+} else {
+    editor.clear()
+}
+editor.apply()</code></pre></figure>
+<figure class="code"><figcaption>Trace 7 — lecture du catalogue JSON local avec gestion d&#x27;erreur</figcaption><pre><code class="kotlin">private fun chargerProduitsJson(): List&lt;Produit&gt; = try {
+    val json = assets.open(&quot;produits.json&quot;).bufferedReader().use { it.readText() }
+    val tableau = JSONObject(json).getJSONArray(&quot;produits&quot;)
+    (0 until tableau.length()).map { i -&gt;
+        val o = tableau.getJSONObject(i)
+        Produit(nom = o.getString(&quot;nom&quot;), prix = o.getDouble(&quot;prix&quot;),
+                description = o.optString(&quot;description&quot;, &quot;&quot;), source = &quot;JSON&quot;)
+    }
+} catch (e: Exception) {
+    Log.e(&quot;CATALOG&quot;, &quot;Erreur de lecture JSON&quot;, e)
+    emptyList()
+}</code></pre></figure>
+<figure class="code"><figcaption>Trace 8 — base SQLite versionnée : produits puis commandes (DBHelper)</figcaption><pre><code class="kotlin">class DBHelper(context: Context) :
+    SQLiteOpenHelper(context, &quot;minishop.db&quot;, null, 2) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        db.execSQL(&quot;&quot;&quot;CREATE TABLE produits(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            nom TEXT NOT NULL,
+            prix REAL NOT NULL CHECK(prix &gt;= 0),
+            description TEXT)&quot;&quot;&quot;)
+        creerTableCommandes(db)
+    }
+
+    // Version 1 -&gt; 2 : ajout de la table commandes sans perdre les produits
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion &lt; 2) creerTableCommandes(db)
+    }
+
+    fun enregistrerCommande(lignes: List&lt;LignePanier&gt;): Long {
+        val values = ContentValues().apply {
+            put(&quot;date&quot;, SimpleDateFormat(&quot;dd/MM/yyyy HH:mm&quot;, Locale.FRANCE).format(Date()))
+            put(&quot;nb_articles&quot;, lignes.sumOf { it.quantite })
+            put(&quot;total&quot;, lignes.sumOf { it.total })
+            put(&quot;details&quot;, lignes.joinToString(&quot;, &quot;) { &quot;${it.quantite} × ${it.produit.nom}&quot; })
+        }
+        return writableDatabase.insert(TABLE_COMMANDES, null, values)
+    }
+}</code></pre></figure>
+<h3>Cohérence des données</h3>
+<ul>
+<li>Validation avant insertion (champ vide, prix ou e-mail invalide, dates incohérentes) et message d'erreur sur le champ.</li>
+<li>Contraintes dans le schéma : <code>NOT NULL</code>, <code>CHECK(prix &gt;= 0)</code>, <code>CHECK(jours &gt; 0)</code>.</li>
+<li>Migration sans perte : passage de <code>minishop.db</code> en version 2 dans <code>onUpgrade()</code>.</li>
+<li>Liste rechargée depuis la base dans <code>onResume()</code> après chaque ajout, commande ou annulation.</li>
+</ul>
+<div class="gallery"><figure class="shot ms"><img src="img/ms_03_catalogue.jpg" alt="5 produits chargés depuis produits.json" loading="lazy"><figcaption>5 produits chargés depuis produits.json</figcaption></figure><figure class="shot ms"><img src="img/ms_05_catalogue_sqlite.jpg" alt="Après ajout : 1 produit SQLite + 5 JSON" loading="lazy"><figcaption>Après ajout : 1 produit SQLite + 5 JSON</figcaption></figure><figure class="shot ms"><img src="img/ms_16_commande_ok.jpg" alt="Commande n°1 enregistrée (2100 DT)" loading="lazy"><figcaption>Commande n°1 enregistrée (2100 DT)</figcaption></figure><figure class="shot ms"><img src="img/ms_17_mes_commandes.jpg" alt="Historique « Mes commandes » lu depuis SQLite" loading="lazy"><figcaption>Historique « Mes commandes » lu depuis SQLite</figcaption></figure></div>
+<div class="bilan"><b>Bilan.</b> Je sais modéliser une donnée, choisir le mécanisme de stockage adapté et garder une base
+cohérente dans le temps. Axe de progrès : Room (DAO + entités) et EncryptedSharedPreferences pour les données sensibles.</div>
+</div></section><section class="band soft" id="ac4"><div class="wrap">
+<div class="ac-head"><span class="ac-tag">AC 4</span><h2>Environnement, versionnement &amp; déploiement (Outillage &amp; Multiplateforme)</h2></div>
+<blockquote>« Configurer l'environnement de développement mobile (Android Studio, Émulateur), assurer la traçabilité et le
+versionnement du code source sur GitHub, et initier le déploiement multiplateforme (optionnel sur Flutter) »</blockquote>
+<h3>Environnement configuré</h3>
+<ul>
+<li>Android Studio, SDK Android (compileSdk 37), Gradle 9.6 avec Kotlin intégré à AGP 9, catalogue de versions <code>libs.versions.toml</code>.</li>
+<li>Émulateur Pixel 7a (API 34) créé dans le Device Manager ; débogage avec Logcat et le Database Inspector.</li>
+<li>Pour LocaCar, j'ai réutilisé la même configuration Gradle et automatisé les tests visuels avec <code>adb</code>
+(installation de l'APK, navigation, captures d'écran).</li>
+<li>Flutter SDK et plugins Flutter / Dart installés dans Android Studio.</li>
+</ul>
+<figure class="wide"><img src="img/ms_10_android_studio.jpg" alt="Android Studio et émulateur"><figcaption>Android Studio : projet cloné depuis GitHub (branche main), application lancée sur l'émulateur Pixel 7a (API 34).</figcaption></figure>
+<h3>Versionnement sur GitHub</h3>
+<p>Un dépôt unique, un commit + push à la fin de chaque TP, des messages qui disent ce qui a changé, un <code>.gitignore</code> qui
+exclut <code>build/</code>, <code>.gradle/</code> et <code>local.properties</code>.</p>
+<figure class="code"><figcaption>Mise en place du dépôt (TP1)</figcaption><pre><code class="bash">git init
+git add .
+git commit -m &quot;TP1 : initialisation du projet MiniShopManager&quot;
+git branch -M main
+git remote add origin https://github.com/habibslimani-commits/minishop.git
+git push -u origin main</code></pre></figure>
+<div class="tbl"><table class=""><thead><tr><th>Commit</th><th>Contenu</th></tr></thead><tbody><tr><td><code>bec06db</code></td><td>Initialisation projet Android</td></tr><tr><td><code>45c15b2</code></td><td>TP1-2 : passage au projet MiniShopManager (Kotlin + XML) : Gradle, Manifest, ressources</td></tr><tr><td><code>6ca39cf</code></td><td>TP4 : interfaces XML (header réutilisable, login, profil, catalogue, item produit, ajout, détail)</td></tr><tr><td><code>5efa4db</code></td><td>TP2-3 : Activities, cycle de vie, Intents explicites/implicites, passage du username</td></tr><tr><td><code>a6d10b1</code></td><td>TP6 : login persistant avec SharedPreferences (Remember Me) et déconnexion</td></tr><tr><td><code>e1acbc2</code></td><td>TP5-7 : catalogue JSON local + SQLite, ListView avec SimpleAdapter, ajout de produit</td></tr><tr><td><code>915394e</code></td><td>TP8 : notification locale promo (canal + permission POST_NOTIFICATIONS)</td></tr><tr><td><code>2e720cc</code></td><td>TP9-13 : version Flutter (login persistant, profil, catalogue JSON, ajout, promo)</td></tr><tr><td><code>4d0b190</code></td><td>README : structure du projet et instructions de lancement</td></tr><tr><td><code>09e273b</code></td><td>Ajout du portfolio SAÉ (PDF) et des captures d&#x27;écran dans le README</td></tr><tr><td><code>6eaa64e</code></td><td>Panier, commandes (SQLite) et nouveau design : cartes RecyclerView, illustrations produits</td></tr><tr><td><code>393c77a</code></td><td>Portfolio et README mis à jour avec le panier, les commandes et le nouveau design</td></tr></tbody></table></div>
+<h3>Déploiement multiplateforme avec Flutter</h3>
+<p>J'ai porté Mini-Shop Manager en Flutter (<code>flutter_app/</code>) : une seule base de code Dart pour Android et iOS,
+avec connexion persistante, profil, catalogue JSON, ajout de produit et promo.</p>
+<figure class="code"><figcaption>Trace 9 — catalogue JSON et persistance en Flutter</figcaption><pre><code class="dart">Future&lt;void&gt; _chargerProduits() async {
+  final json = await rootBundle.loadString(&#x27;assets/produits.json&#x27;);
+  final liste = (jsonDecode(json)[&#x27;produits&#x27;] as List)
+      .map((e) =&gt; Produit.fromJson(e as Map&lt;String, dynamic&gt;))
+      .toList();
+  setState(() {
+    _produits = liste;
+    _chargement = false;
+  });
+}
+
+// Persistance clé/valeur (package shared_preferences)
+final prefs = await SharedPreferences.getInstance();
+await prefs.setString(&#x27;username&#x27;, username);</code></pre></figure>
+<div class="tbl"><table class="stack"><thead><tr><th>Critère</th><th>Android natif (Kotlin)</th><th>Flutter (Dart)</th></tr></thead><tbody><tr><td>Interface</td><td>Layouts XML + Activities</td><td>Arbre de widgets déclaratif</td></tr><tr><td>Navigation</td><td>Intents</td><td>Navigator / routes</td></tr><tr><td>Listes</td><td>RecyclerView + Adapter</td><td>ListView.builder</td></tr><tr><td>Clé / valeur</td><td>SharedPreferences</td><td>package shared_preferences</td></tr><tr><td>Retour utilisateur</td><td>Toast / Snackbar</td><td>SnackBar</td></tr><tr><td>Plateformes</td><td>Android</td><td>Android, iOS, Web, Desktop</td></tr></tbody></table></div>
+<div class="bilan"><b>Bilan.</b> Je sais installer et configurer un environnement mobile complet, tester sur émulateur, versionner
+proprement et porter une application vers Flutter. Axe de progrès : branches par fonctionnalité, APK signé et build automatique
+avec GitHub Actions.</div>
+</div></section><section class="band lcband" id="mise-en-situation"><div class="wrap">
+<div class="ac-head"><span class="ac-tag">Use case</span><h2>3. Mise en situation professionnelle : LocaCar</h2></div>
+<p>Je me place dans le rôle d'un développeur mobile junior à qui une agence demande une application de réservation.
+J'ai mené le projet seul, de l'analyse du besoin aux tests sur émulateur, en réutilisant les compétences AC 1 à AC 4.</p>
+<h3>Le client et son besoin</h3>
+<blockquote>Client : une agence de location de voitures à Tunis (citadines, berlines, SUV, premium, minibus). Aujourd'hui les
+réservations se font par téléphone et sur un cahier. Le gérant : « Je veux que mes clients voient les voitures disponibles,
+connaissent le prix exact pour leurs dates et réservent sans m'appeler. Ils doivent pouvoir retrouver ou annuler leur réservation. »</blockquote>
+<h3>Use case principal : « Réserver un véhicule »</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Élément</th><th>Description</th></tr></thead><tbody><tr><td>Acteur</td><td>Client de l'agence</td></tr><tr><td>Précondition</td><td>Application installée ; le client s'est déjà connecté une fois</td></tr><tr><td>Déclencheur</td><td>Le client a besoin d'une voiture pour un déplacement</td></tr><tr><td>Résultat attendu</td><td>Réservation enregistrée durablement, visible dans « Mes réservations », prix total connu</td></tr></tbody></table></div>
+<h3>Scénario nominal</h3>
+<ol>
+<li>Le client ouvre LocaCar : son e-mail est déjà rempli (SharedPreferences — AC 3).</li>
+<li>Il se connecte ; l'e-mail est validé puis transmis au catalogue par un Intent explicite (AC 2).</li>
+<li>Le catalogue affiche les 7 véhicules lus dans <code>voitures.json</code> en cartes (RecyclerView — AC 1 / AC 2 / AC 3).</li>
+<li>Il filtre par catégorie ; le filtre est mémorisé pour la prochaine ouverture.</li>
+<li>Il ouvre la fiche d'un véhicule (objet <code>Serializable</code> passé en extra) et choisit ses dates avec un DatePicker.</li>
+<li>L'application calcule le nombre de jours et le total, puis affiche un récapitulatif à confirmer.</li>
+<li>La réservation est insérée dans SQLite et apparaît dans « Mes réservations ».</li>
+</ol>
+<h3>Scénarios alternatifs</h3>
+<ul>
+<li>E-mail invalide ou mot de passe trop court : erreur affichée sur le champ, pas de connexion.</li>
+<li>Date de restitution avant la prise en charge : total non calculé, réservation refusée.</li>
+<li>Véhicule déjà loué : carte grisée, badge « Indisponible », message à la place de la fiche.</li>
+<li>Changement d'avis : appui long sur une réservation puis confirmation d'annulation (suppression SQLite).</li>
+<li>Question : menu « Appeler l'agence » qui ouvre le composeur (Intent implicite <code>ACTION_DIAL</code>).</li>
+</ul>
+<h3>Le parcours sur l'émulateur</h3>
+
+<h3>Réalisation technique</h3>
+<figure class="code"><figcaption>Données : assets/voitures.json (extrait)</figcaption><pre><code class="json">[
+  {&quot;id&quot;: 3, &quot;marque&quot;: &quot;Volkswagen&quot;, &quot;modele&quot;: &quot;Golf 8&quot;, &quot;categorie&quot;: &quot;Berline&quot;,
+   &quot;prixJour&quot;: 140, &quot;places&quot;: 5, &quot;boite&quot;: &quot;Automatique&quot;, &quot;carburant&quot;: &quot;Diesel&quot;,
+   &quot;couleur&quot;: &quot;#1E88E5&quot;, &quot;disponible&quot;: true, &quot;description&quot;: &quot;...&quot;},
+  {&quot;id&quot;: 5, &quot;marque&quot;: &quot;Dacia&quot;, &quot;modele&quot;: &quot;Duster&quot;, &quot;categorie&quot;: &quot;SUV&quot;,
+   &quot;prixJour&quot;: 120, ..., &quot;disponible&quot;: false}
+]</code></pre></figure>
+<figure class="code"><figcaption>Navigation, calcul du prix, confirmation et sauvegarde d&#x27;état (DetailActivity)</figcaption><pre><code class="kotlin">// HomeActivity : objet Serializable transmis par l&#x27;Intent
+startActivity(Intent(this, DetailActivity::class.java).putExtra(EXTRA_VOITURE, v))
+
+// DetailActivity : calcul du prix et confirmation
+private fun nbJours(): Int =
+    TimeUnit.MILLISECONDS.toDays(fin.timeInMillis - debut.timeInMillis).toInt()
+
+private fun confirmer() {
+    val jours = nbJours()
+    if (jours &lt;= 0) { Toast.makeText(this, &quot;Dates invalides&quot;, Toast.LENGTH_SHORT).show(); return }
+    val total = jours * voiture.prixJour
+    AlertDialog.Builder(this)
+        .setTitle(&quot;Confirmer la réservation&quot;)
+        .setMessage(&quot;${voiture.nom}\nDu ${tvStart.text} au ${tvEnd.text} ($jours jour(s))&quot;)
+        .setPositiveButton(&quot;Confirmer&quot;) { _, _ -&gt;
+            val id = DBHelper(this).ajouter(Reservation(0, voiture.id, voiture.nom,
+                tvStart.text.toString(), tvEnd.text.toString(), jours, total))
+            Toast.makeText(this, &quot;Réservation n°$id enregistrée&quot;, Toast.LENGTH_LONG).show()
+            startActivity(Intent(this, ReservationsActivity::class.java))
+            finish()
+        }
+        .setNegativeButton(&quot;Annuler&quot;, null)
+        .show()
+}
+
+// Rotation de l&#x27;écran : les dates choisies sont conservées
+override fun onSaveInstanceState(outState: Bundle) {
+    super.onSaveInstanceState(outState)
+    outState.putLong(&quot;debut&quot;, debut.timeInMillis)
+    outState.putLong(&quot;fin&quot;, fin.timeInMillis)
+}</code></pre></figure>
+<figure class="code"><figcaption>Modèle de données SQLite (DBHelper LocaCar)</figcaption><pre><code class="sql">CREATE TABLE reservations(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    voiture_id INTEGER NOT NULL,
+    voiture TEXT NOT NULL,
+    date_debut TEXT NOT NULL,
+    date_fin TEXT NOT NULL,
+    jours INTEGER NOT NULL CHECK(jours &gt; 0),
+    total REAL NOT NULL CHECK(total &gt;= 0)
+)</code></pre></figure>
+<h3>Organisation du travail comme en entreprise</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Étape</th><th>Action</th><th>AC</th></tr></thead><tbody><tr><td>Analyse</td><td>Recueil du besoin, rédaction du use case et des scénarios alternatifs</td><td>AC 1</td></tr><tr><td>Maquettage</td><td>4 écrans, palette sarcelle / ambre, navigation hiérarchique</td><td>AC 1</td></tr><tr><td>Développement</td><td>4 Activities, 2 adaptateurs, Intents explicites et implicite, dialogues</td><td>AC 2</td></tr><tr><td>Données</td><td>Modèle Voiture, JSON, table reservations, préférences</td><td>AC 3</td></tr><tr><td>Tests</td><td>Script adb : installation, parcours complet, captures, relance de l'app</td><td>AC 2 / AC 4</td></tr><tr><td>Livraison</td><td>Projet Android Studio documenté (README), prêt à être versionné sur GitHub</td><td>AC 4</td></tr></tbody></table></div>
+<h3>Difficultés rencontrées et solutions</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Difficulté</th><th>Solution appliquée</th></tr></thead><tbody><tr><td>Une seule icône de voiture pour 7 modèles de couleurs différentes</td><td>Vecteur découpé en deux calques (carrosserie teintée + vitres et roues) assemblés dans un LayerDrawable</td></tr><tr><td>Dates perdues quand on tourne l'écran</td><td>Sauvegarde dans onSaveInstanceState() et restauration dans onCreate()</td></tr><tr><td>getSerializableExtra déprécié sur Android 13+</td><td>Version typée si SDK ≥ 33, ancienne version sinon</td></tr><tr><td>Liste des réservations pas à jour après une annulation</td><td>Rechargement depuis SQLite dans onResume() et après chaque suppression</td></tr><tr><td>Prix affichés de façon incohérente</td><td>Objet Format partagé (montant en DT, dates dd/MM/yyyy)</td></tr></tbody></table></div>
+<div class="bilan"><b>Ce que ce use case prouve.</b> Je suis capable de partir d'un besoin client nouveau et de livrer seul une
+application Android cohérente, en réutilisant les bonnes pratiques de Mini-Shop Manager plutôt qu'en copiant son code.</div>
+</div></section><section class="band soft" id="auto-evaluation"><div class="wrap">
+<h2>4. Auto-évaluation et réflexions</h2>
+<p>Mon niveau de maîtrise estimé pour chaque AC, au regard des traces présentées :</p>
+<div class="meter"><span>AC 1 · UI/UX mobile</span><div class="bar"><span style="width:85%"></span></div><b>85 %</b></div><div class="meter"><span>AC 2 · Logique Kotlin</span><div class="bar"><span style="width:85%"></span></div><b>85 %</b></div><div class="meter"><span>AC 3 · Données &amp; persistance</span><div class="bar"><span style="width:80%"></span></div><b>80 %</b></div><div class="meter"><span>AC 4 · Outillage &amp; déploiement</span><div class="bar"><span style="width:75%"></span></div><b>75 %</b></div>
+<div class="tbl"><table class="stack"><thead><tr><th>AC</th><th>Niveau</th><th>Ce qui le justifie</th><th>Ce qu'il me reste à travailler</th></tr></thead><tbody><tr><td>AC 1</td><td>Acquis</td><td>Deux designs complets, ConstraintLayout, cartes Material, états vides</td><td>Thème sombre, accessibilité (TalkBack), tablettes</td></tr><tr><td>AC 2</td><td>Acquis</td><td>12 Activities au total, Intents, adaptateurs, permissions, dialogues</td><td>Architecture MVVM, coroutines</td></tr><tr><td>AC 3</td><td>Acquis</td><td>3 mécanismes utilisés dans 2 apps, migration de base, contraintes</td><td>Room, chiffrement, synchronisation avec une API</td></tr><tr><td>AC 4</td><td>En cours de consolidation</td><td>GitHub tenu à chaque TP, version Flutter, tests via adb</td><td>Branches, APK signé, CI GitHub Actions, publication Play Store</td></tr></tbody></table></div>
+<div class="cols">
+ <div class="card"><h3 style="margin-top:0">Mes points forts</h3>
+ <ul><li>Je justifie mes choix (gabarit, stockage, navigation) par rapport à l'utilisateur.</li>
+ <li>Je fais évoluer une application sans casser l'existant (migration SQLite v1 → v2).</li>
+ <li>Je documente et je versionne mon travail (README, messages de commit clairs).</li>
+ <li>Je sais transférer mes acquis à un nouveau besoin (LocaCar).</li></ul></div>
+ <div class="card"><h3 style="margin-top:0">Ce qui a été difficile</h3>
+ <ul><li>Comprendre l'ordre réel du cycle de vie : je l'ai résolu en le traçant dans Logcat.</li>
+ <li>Les permissions d'Android 13 pour les notifications.</li>
+ <li>Garder les listes à jour après une modification de la base.</li>
+ <li>Passer de la logique impérative d'Android à la logique déclarative de Flutter.</li></ul></div>
+</div>
+<h3>Réflexions</h3>
+<p>Cette SAÉ m'a fait passer d'exercices isolés à un vrai produit : chaque TP ajoutait une brique au même projet, ce qui
+oblige à écrire un code qu'on peut reprendre plus tard. LocaCar m'a montré que les mêmes briques (liste + détail + formulaire
++ stockage local) se retrouvent dans des métiers très différents ; ce qui change, c'est la modélisation des données et les
+règles métier (dates, disponibilité, prix).</p>
+<p>Le choix entre natif et Flutter dépend du contexte : le natif donne un accès complet au système Android ; Flutter fait gagner
+du temps quand le client veut aussi une version iOS.</p>
+<h3>Perspectives</h3>
+<ul><li>Connecter les deux applications à une API REST ou à Firebase pour partager les données entre appareils.</li>
+<li>Ajouter un espace gérant à LocaCar (gestion de la flotte et des disponibilités).</li>
+<li>Publier une version signée sur le Google Play Store.</li></ul>
+</div></section>
+<footer class="band">Habib SLIMANI · GTIC L3 – Groupe 1 · Portfolio SAÉ « Conception et Déploiement d'une Solution Mobile » · 2026</footer>
+</body></html>
